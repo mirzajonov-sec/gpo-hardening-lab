@@ -1,0 +1,5 @@
+# Never commit anything that looks like real captured credential material
+*.pcap
+*hash*.txt
+*responder*log*
+secrets/
