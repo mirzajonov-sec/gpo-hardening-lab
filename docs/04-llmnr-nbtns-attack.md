@@ -48,6 +48,11 @@ the process.
    (Hash value redacted here — it represents real captured credential
    material, even in a lab, and should never be committed to a public repo.)
 
+
+![Responder poisoning LLMNR/mDNS/NBT-NS answers](../screenshots/12-responder-poisoning.jpg)
+
+![Captured NTLMv2 hash (redacted)](../screenshots/13-responder-hash-redacted.png)
+
 ## Why the earlier hardening didn't stop this
 
 | Control applied | Does it affect LLMNR/NBT-NS poisoning? |
@@ -66,6 +71,9 @@ name resolution. They're separate attack surfaces and need separate fixes.
 
 `Computer Configuration → Policies → Administrative Templates → Network →
 DNS Client → Turn off multicast name resolution` → **Enabled**
+
+
+![GPO: Turn off multicast name resolution = Enabled](../screenshots/14-llmnr-gpo-disabled.jpg)
 
 Verified on the target:
 ```powershell

@@ -42,6 +42,11 @@ Get-WinEvent -FilterHashtable @{LogName='Security';Id=5152,5156} -MaxEvents 5000
 | 5152 | 1994 | Packets dropped by Windows Firewall — corresponds almost exactly to 997 filtered ports × 2 SYN retries from `nmap -sS -p 1-1000`. |
 | 5156 | 38 | Allowed connections — to the 3 open ports (135, 139, 445). |
 
+
+![Event 4625 - failed logon (fakeuser)](../screenshots/10-event-4625.jpg)
+
+![Event 5152/5156 counts](../screenshots/11-event-5152-5156-count.jpg)
+
 ## Detection rules derived from this
 
 - **≥100 unique destination ports from one source IP within 60 seconds,

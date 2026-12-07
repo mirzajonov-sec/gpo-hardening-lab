@@ -33,6 +33,8 @@ Local Policies → User Rights Assignment`
 | Deny log on locally | Guests | Blocks local interactive logon for Guest accounts |
 | Deny access to this computer from the network | Guests | Blocks network logon for Guest accounts |
 
+![User Rights Assignment in GPMC](../screenshots/01-user-rights-assignment.jpg)
+
 `Allow log on locally` and `Allow log on through Remote Desktop Services`
 were intentionally left untouched, since this GPO also applies to the Domain
 Controller — a misconfiguration there could lock out legitimate admin access.
@@ -49,6 +51,12 @@ Controller — a misconfiguration there could lock out legitimate admin access.
 The last setting is required for Advanced Audit Policy (below) to actually
 take effect, instead of being overridden by the legacy Audit Policy.
 
+![Network access / Network security options](../screenshots/02-security-options-network.jpg)
+
+![Force audit policy subcategory settings: Enabled](../screenshots/03-security-options-audit-force.jpg)
+
+![UAC: Run all administrators in Admin Approval Mode: Enabled](../screenshots/04-security-options-uac.jpg)
+
 ## 4. Advanced Audit Policy
 
 `Computer Configuration → Policies → Windows Settings → Security Settings →
@@ -63,10 +71,15 @@ Advanced Audit Policy Configuration → Audit Policies`
 | Account Logon → Audit Credential Validation | Success, Failure | 4776 |
 | Object Access → Audit File Share | Success, Failure | 5140 |
 
+
+![Advanced Audit Policy summary](../screenshots/05-advanced-audit-policy.jpg)
+
 Verified with:
 ```powershell
 auditpol /get /subcategory:"Logon","Credential Validation","File Share"
 ```
+
+![auditpol output](../screenshots/06-auditpol-verify.jpg)
 
 ## 5. Remaining items (not covered in this pass)
 

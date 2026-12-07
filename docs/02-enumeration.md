@@ -16,6 +16,14 @@ Target: `DESKTOP-3LDMJPJ` (Windows 10, build 19041), domain member of
 | `smbclient -L //192.168.56.102 -U fakeuser%wrongpass` | `NT_STATUS_LOGON_FAILURE` — deliberate bad-credential attempt, used later to correlate against the event log. |
 | `nmap -sS -p 1-1000 192.168.56.102` | 3 ports open, 997 filtered — re-run specifically to generate a clean log sample for the detection phase. |
 
+## Screenshots
+
+![nmap full scan](../screenshots/07-nmap-full-scan.jpg)
+
+![SMB signing enabled but not required](../screenshots/08-nmap-smb-signing.jpg)
+
+![smbclient / rpcclient: access denied](../screenshots/09-smbclient-rpcclient-denied.jpg)
+
 ## Takeaways
 
 - **Anonymous enumeration hardening worked**: no share list, no user list
